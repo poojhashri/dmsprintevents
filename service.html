@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Animated Cards with WhatsApp Enquiry</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      background-color: #f9f9f9;
+      font-family: Arial, sans-serif;
+    }
+
+    .card {
+      border: none;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    /* Zoom-in hover effect */
+    .card:hover {
+      transform: scale(1.08);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+    }
+
+    .card img {
+      height: 300px;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    
+    /* Image zoom on hover */
+    .card:hover img {
+      transform: scale(1.15);
+    }
+
+    .btn-whatsapp {
+      background-color: #25d366;
+      color: white;
+      border-radius: 30px;
+      padding: 10px 20px;
+      font-weight: bold;
+      transition: 0.3s;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-whatsapp:hover {
+      background-color: #1ebf57;
+    }
+
+    .navbar {
+      background-color: white;
+      position: relative;
+      width: 100%;
+      z-index: 10;
+    }
+    .nav-link {
+      color: blue!important;
+      font-size: 1.1rem;
+    }
+    .nav-underline .nav-link.active {
+      border-bottom: 3px solid #ffcc00;
+    }
+    .logo-img {
+      height: 90px;
+    }
+     .navbar { background-color: #fff; position: relative; width: 100%; z-index: 10; }
+    .nav-link { color: #323e76 !important; font-size: 1.1rem; }
+    .nav-underline .nav-link.active { border-bottom: 3px solid #323e76; }
+    .logo-img { height: 90px; }
+    .brand-text { font-size: 50px; font-weight: bold; color: #323e76; }
+    .carousel-item img { height: 80vh; object-fit: cover; }
+
+    .quote-container { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; max-width: 900px; padding: 20px; z-index: 20; }
+    .bright-quote {
+      font-size: 3rem; font-weight: bold; color: #000;
+      text-shadow: 0 0 5px rgba(255,255,255,.6), 0 0 10px rgba(255,255,255,.5), 0 0 15px rgba(255,255,255,.4);
+      opacity: 0; animation: glow 1.5s ease-in-out infinite alternate, slideUp 1s ease forwards;
+    }
+    @keyframes glow { from { text-shadow: 0 0 5px rgba(255,255,255,.6), 0 0 10px rgba(255,255,255,.5), 0 0 15px rgba(255,255,255,.4); } to { text-shadow: 0 0 10px rgba(255,255,255,.9), 0 0 20px rgba(255,255,255,.8), 0 0 30px rgba(255,255,255,.7); } }
+    @keyframes slideUp { from { opacity: 0; transform: translateY(50px); } to { opacity: 1; transform: translateY(0); } }
+    .animate-quote { animation: slideUp 1s ease forwards, glow 2s ease-in-out infinite alternate; }
+
+    .content-section { padding: 70px 0; background: #ffffff; }
+    .content-section.alt { background: #f7f9fc; }
+    .eyebrow { display: inline-block; padding: 6px 12px; border-radius: 999px; background: #e8f0ff; color: #323e76; font-weight: 600; font-size: .85rem; margin-bottom: 12px; }
+
+    .icon-card { border: 1px solid #eef0f5; border-radius: 16px; padding: 28px 22px; height: 100%; background: #fff; transition: transform .25s ease, box-shadow .25s ease; }
+    .icon-card:hover { transform: translateY(-6px); box-shadow: 0 10px 24px rgba(0,0,0,.08); }
+    .icon-circle { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: #f0f5ff; margin-bottom: 14px; font-size: 1.35rem; color: #323e76; }
+
+    .check-list { list-style: none; padding-left: 0; }
+    .check-list li { margin: 10px 0; }
+    .check-list i { color: #16a34a; margin-right: 8px; }
+
+    .cta-box { border-radius: 20px; padding: 32px; background: linear-gradient(135deg,#323e76, #5aa9ff); color: #fff; }
+
+    .parallax { position: relative; min-height: 55vh; background-attachment: fixed; background-position: center; background-size: cover; background-repeat: no-repeat; display: grid; place-items: center; }
+    .parallax::before { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,.45), rgba(0,0,0,.45)); }
+    .parallax .parallax-content { position: relative; z-index: 1; color: #fff; text-align: center; padding: 3rem 1rem; }
+    .parallax h2 { font-weight: 800; letter-spacing: .5px; }
+    .parallax p { max-width: 900px; margin: 0 auto; font-size: 1.1rem; }
+
+    .float-btn { position:fixed; right:16px; z-index:1050; border-radius:999px; box-shadow:0 8px 24px rgba(0,0,0,.18); display:flex; align-items:center; gap:.5rem; padding:.75rem 1rem; font-weight:600; border:none; }
+    #waFab{ bottom:24px; background:#25D366; color:#fff; }
+    #toTop{ bottom:88px; background:#111; color:#fff; display:none; }
+
+    @media (max-width: 991px){
+      .parallax { background-attachment: scroll; }
+      .brand-text { font-size: 34px; }
+      .bright-quote { font-size: 2rem; }
+    }
+  </style>
+</head>
+<body>
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center justify-content-center" href="#">
+      <img src="src/NEW.png" alt="DMS Print & Events" class="logo-img"/>
+      <span class="brand-text ms-2">DMS Print & Events</span>
+    </a>
+    <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto nav-underline">
+        <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="index.html">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="service.html">Services</a></li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+<div class="container py-5">
+  <div class="row g-4">
+    <!-- Example card 1 -->
+
+
+    <!-- Example card 2 -->
+    <div class="col-md-4">
+      <div class="card">
+        <img src="src\FRONT2.jpeg" class="card-img-top" alt="Back Light">
+        <div class="card-body text-center">
+          <h5 class="card-title">LED SIGNAGE BOARD</h5>
+          <a href="https://wa.me/9043234228?text=Hello%20I%20want%20to%20enquire%20about%20Back%20Light" target="_blank" class="btn-whatsapp">Enquiry Now</a>
+        </div>
+      </div>
+    </div>
+<div class="col-md-4">
+      <div class="card">
+        <img src="src\FRONTLIT.jpeg" class="card-img-top" alt="Front Light">
+        <div class="card-body text-center">
+          <h5 class="card-title">FRONTLIT BOARD</h5>
+          <a href="https://wa.me/9043234228?text=Hello%20I%20want%20to%20enquire%20about%20Front%20Light" target="_blank" class="btn-whatsapp">Enquiry Now</a>
+        </div>
+      </div>
+    </div>
+    <!-- Example card 3 -->
+    <div class="col-md-4">
+      <div class="card">
+        <img src="src\GATE.jpeg" class="card-img-top" alt="Front Light">
+        <div class="card-body text-center">
+          <h5 class="card-title">GATE BOARD</h5>
+          <a href="https://wa.me/9043234228?text=Hello%20I%20want%20to%20enquire%20about%20Front%20Light" target="_blank" class="btn-whatsapp">Enquiry Now</a>
+        </div>
+      </div>
+    </div>
+ <!-- Example card 1 -->
+    <div class="col-md-4">
+      <div class="card">
+        <img src="src\FOAM.jpeg" class="card-img-top" alt="LED SIGNAGE">
+        <div class="card-body text-center">
+          <h5 class="card-title">FOAM BOARD</h5>
+          <a href="https://wa.me/9043234228?text=Hello%20I%20want%20to%20enquire%20about%20LED%20Signage" target="_blank" class="btn-whatsapp">Enquiry Now</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Example card 2 -->
+    <div class="col-md-4">
+      <div class="card">
+        <img src="src\VAN.jpeg" class="card-img-top" alt="Back Light">
+        <div class="card-body text-center">
+          <h5 class="card-title">VAN BRANDING</h5>
+          <a href="https://wa.me/9043234228?text=Hello%20I%20want%20to%20enquire%20about%20Back%20Light" target="_blank" class="btn-whatsapp">Enquiry Now</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Example card 3 -->
+    <div class="col-md-4">
+      <div class="card">
+        <img src="src\P2.jpeg" class="card-img-top" alt="Front Light">
+        <div class="card-body text-center">
+          <h5 class="card-title">PULL UP STAND & STANDING BOARD</h5>
+          <a href="https://wa.me/9043234228?text=Hello%20I%20want%20to%20enquire%20about%20Front%20Light" target="_blank" class="btn-whatsapp">Enquiry Now</a>
+        </div>
+      </div>
+    </div>
+     <!-- Example card 1 -->
+    <div class="col-md-4">
+      <div class="card">
+        <img src="src\UM1.jpeg" class="card-img-top" alt="LED SIGNAGE">
+        <div class="card-body text-center">
+          <h5 class="card-title">UMBRELLA BRANDING</h5>
+          <a href="https://wa.me/9043234228?text=Hello%20I%20want%20to%20enquire%20about%20LED%20Signage" target="_blank" class="btn-whatsapp">Enquiry Now</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Example card 2 -->
+    <div class="col-md-4">
+      <div class="card">
+        <img src="src\PHOTO.jpeg" class="card-img-top" alt="Back Light">
+        <div class="card-body text-center">
+          <h5 class="card-title">PHOTO BOOTH</h5>
+          <a href="https://wa.me/9043234228?text=Hello%20I%20want%20to%20enquire%20about%20Back%20Light" target="_blank" class="btn-whatsapp">Enquiry Now</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Example card 3 -->
+    <div class="col-md-4">
+      <div class="card">
+        <img src="src\NO PARKING.jpeg" class="card-img-top" alt="Front Light">
+        <div class="card-body text-center">
+          <h5 class="card-title">NO PARKING BOARD</h5>
+          <a href="https://wa.me/9043234228?text=Hello%20I%20want%20to%20enquire%20about%20Front%20Light" target="_blank" class="btn-whatsapp">Enquiry Now</a>
+        </div>
+      </div>
+    </div>
+    <!-- Repeat for 9 total cards -->
+  </div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
